@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Общевоинские Уставы ВС РФ | Интерактивный урок по ОБЖ</title>
+    <style>
+        :root {
+            --primary: #005bbb;
+            --accent: #ffb703;
+            --success: #06d6a0;
+            --danger: #e63946;
+            --background: #f8f9fa;
+            --text: #333333;
+            --secondary: #6c757d;
+            --touch-target: 44px;
+            --border-radius: 8px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: var(--text);
+            background-color: var(--background);
+            font-size: 16px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+
+        /* ШАПКА */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #003d82);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* ПРОГРЕСС-БАР */
+        .progress-bar {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        @media (min-width: 769px) {
+            .progress-bar {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            padding: 12px 8px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-height: var(--touch-target);
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .progress-step.completed {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .active .step-number {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .completed .step-number {
+            background-color: white;
+            color: var(--success);
+        }
+
+        .step-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ЭТАПЫ УРОКА */
+        .stage {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stage.active {
+            display: block;
+        }
+
+        .stage h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 8px;
+        }
+
+        .stage h3 {
+            color: var(--primary);
+            margin: 15px 0 10px;
+            font-size: 1.3rem;
+        }
+
+        .stage p {
+            margin-bottom: 12px;
+        }
+
+        .stage ul, .stage ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .stage li {
+            margin-bottom: 8px;
+        }
+
+        /* ТАЙМЕР */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .timer {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        /* КАРТОЧКИ */
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* ТАБЛИЦА */
+        .responsive-table {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        @media (min-width: 769px) {
+            table {
+                display: table;
+                min-width: auto;
+            }
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* ЗАДАНИЯ */
+        .task-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (min-width: 769px) {
+            .task-header {
+                flex-direction: row;
+            }
+        }
+
+        .task-question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .task-points {
+            background-color: var(--accent);
+            color: var(--text);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* ОПЦИИ ВЫБОРА */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 769px) {
+            .options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .option {
+            padding: 18px 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 52px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        /* МНОЖЕСТВЕННЫЙ ВЫБОР */
+        .multiple-options .option {
+            padding-left: 50px;
+        }
+
+        .multiple-options .option::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--secondary);
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        .multiple-options .option.selected::before {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .multiple-options .option.selected::after {
+            content: '✓';
+            position: absolute;
+            left: 19px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* СОПОСТАВЛЕНИЕ ДЛЯ МОБИЛЬНЫХ */
+        .matching-container-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .matching-pair {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .matching-question {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .matching-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: var(--border-radius);
+            background-color: white;
+            font-size: 16px;
+            min-height: var(--touch-target);
+        }
+
+        /* УПОРЯДОЧИВАНИЕ ДЛЯ МОБИЛЬНЫХ */
+        .ordering-container-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ordering-item-mobile {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: var(--border-radius);
+            gap: 10px;
+        }
+
+        .ordering-number {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .ordering-text {
+            flex-grow: 1;
+        }
+
+        .ordering-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .ordering-btn {
+            width: 36px;
+            height: 36px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .ordering-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ЗАПОЛНЕНИЕ ПРОПУСКОВ */
+        .fillblank-container {
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+
+        .blank-input {
+            width: 120px;
+            padding: 8px 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 4px;
+            font-size: 16px;
+            min-height: 44px;
+            display: inline-block;
+            margin: 0 5px;
+            text-align: center;
+        }
+
+        @media (min-width: 769px) {
+            .blank-input {
+                width: 200px;
+            }
+        }
+
+        .blank-input.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.1);
+        }
+
+        .blank-input.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        /* КЛАССИФИКАЦИЯ */
+        .classification-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 769px) {
+            .classification-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .category {
+            background-color: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            min-height: 200px;
+        }
+
+        .category h4 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .classification-item {
+            padding: 12px 15px;
+            background-color: white;
+            border: 2px solid #dee2e6;
+            border-radius: var(--border-radius);
+            margin-bottom: 8px;
+            cursor: pointer;
+            min-height: 44px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .classification-item:hover {
+            border-color: var(--primary);
+        }
+
+        .classification-item.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        /* ВИЗУАЛЬНЫЕ КАРТОЧКИ (QUIZLET-STYLE) */
+        .flashcards-container-mobile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flashcard-mobile {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            background: var(--background);
+            border: 1px solid var(--secondary);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .flip-btn {
+            min-height: 44px;
+            padding: 12px 20px;
+            font-size: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .flashcard-navigation {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .prev-btn, .next-btn {
+            min-height: 44px;
+            padding: 12px 20px;
+            font-size: 16px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .prev-btn:disabled, .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* НАВИГАЦИЯ */
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 769px) {
+            .navigation {
+                flex-direction: row;
+            }
+        }
+
+        .btn-nav {
+            flex: 1;
+            padding: 15px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 769px) {
+            .btn-nav {
+                width: auto;
+            }
+        }
+
+        .btn-nav:hover {
+            background-color: #004a9e;
+        }
+
+        .btn-nav:disabled {
+            background-color: var(--secondary);
+            cursor: not-allowed;
+        }
+
+        .btn-nav.accent {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-nav.accent:hover {
+            background-color: #e6a500;
+        }
+
+        /* РЕЗУЛЬТАТЫ */
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-score {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background-color: rgba(6, 214, 160, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .feedback.incorrect {
+            background-color: rgba(230, 57, 70, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        /* УВЕДОМЛЕНИЯ */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        /* ОПТИМИЗАЦИЯ ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .card, .task-container, .stage {
+                padding: 16px;
+            }
+            
+            .option {
+                padding: 15px 12px;
+            }
+            
+            .timer {
+                font-size: 1.3rem;
+                padding: 8px 16px;
+            }
+        }
+
+        /* ОРИЕНТАЦИЯ ЛЭНДСКЕЙП ДЛЯ МОБИЛЬНЫХ */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .header {
+                padding: 10px 15px;
+            }
+            
+            .progress-bar {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .progress-step .step-name {
+                display: none;
+            }
+        }
+
+        /* Поддержка reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. ШАПКА -->
+    <header class="header">
+        <div class="container">
+            <h1>Общевоинские Уставы ВС РФ</h1>
+            <p>Интерактивный урок по ОБЖ для 10 класса</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 2. ПРОГРЕСС-БАР (4 ЭТАПА) -->
+        <div class="progress-bar">
+            <div class="progress-step active" data-stage="1">
+                <div class="step-number">1</div>
+                <div class="step-name">Теория</div>
+            </div>
+            <div class="progress-step" data-stage="2">
+                <div class="step-number">2</div>
+                <div class="step-name">Практика</div>
+            </div>
+            <div class="progress-step" data-stage="3">
+                <div class="step-number">3</div>
+                <div class="step-name">Проверка</div>
+            </div>
+            <div class="progress-step" data-stage="4">
+                <div class="step-number">4</div>
+                <div class="step-name">Результат</div>
+            </div>
+        </div>
+
+        <!-- 3. ЭТАПЫ УРОКА (4 ШАГА) -->
+        
+        <!-- ЭТАП 1: ТЕОРИЯ -->
+        <div class="stage active" id="stage-1">
+            <h2>Теория: Общевоинские Уставы ВС РФ</h2>
+            
+            <div class="timer-container">
+                <div class="timer" id="lessonTimer">10:00</div>
+            </div>
+            
+            <div class="card">
+                <h3>Что такое Общевоинские Уставы?</h3>
+                <p>Это <strong>свод основных законов и правил</strong> Вооруженных Сил Российской Федерации (ВС РФ). Они регулируют <strong>всю жизнь</strong> военнослужащего: от его прав и обязанностей до правил поведения в строю и несения службы.</p>
+                <ul>
+                    <li><strong>Значение:</strong> Уставы обеспечивают <strong>строгий порядок, дисциплину и высокую боевую готовность</strong> армии.</li>
+                    <li><strong>Статус:</strong> Утверждаются <strong>Президентом РФ</strong> (Верховным главнокомандующим) и имеют <strong>силу закона</strong>.</li>
+                    <li><strong>Цель на ОБЖ:</strong> Понять <strong>основу</strong> воинской службы, чтобы быть готовым к <strong>Защите Отечества</strong>.</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>Четыре Основных Устава и Их Назначение</h3>
+                
+                <div class="responsive-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Устав</th>
+                                <th>Суть</th>
+                                <th>За что отвечает</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Устав Внутренней Службы (УВС)</strong></td>
+                                <td>"Домашний Кодекс" воинской части</td>
+                                <td>Определяет права, обязанности и взаимоотношения военнослужащих, регламентирует внутренний распорядок</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Дисциплинарный Устав (ДУ)</strong></td>
+                                <td>"Кодекс Дисциплины и Поощрений"</td>
+                                <td>Устанавливает воинскую дисциплину, виды поощрений и взысканий</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Устав Гарнизонной и Караульной Служб (УГиКС)</strong></td>
+                                <td>"Кодекс Безопасности и Охраны"</td>
+                                <td>Определяет правила несения караульной и гарнизонной службы</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Строевой Устав (СУ)</strong></td>
+                                <td>"Кодекс Передвижения и Построения"</td>
+                                <td>Определяет строевые приемы, правила построения и воинское приветствие</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Уставы и Боевая Подготовка</h3>
+                <p>Уставы также влияют на <strong>боевую подготовку</strong> и действия в бою:</p>
+                <ul>
+                    <li><strong>Строевой устав</strong> включает элементы, важные для боя: способы передвижения военнослужащего на поле боя, действия при внезапном нападении противника.</li>
+                    <li><strong>Устав внутренней службы</strong> обязывает каждого военнослужащего постоянно совершенствовать свои профессиональные знания и навыки.</li>
+                </ul>
+                <p><strong>Вывод:</strong> Общевоинские уставы — это <strong>фундамент армейской жизни</strong>. Они учат дисциплине, ответственности и взаимовыручке, навыкам, которые важны не только в армии, но и в гражданской жизни!</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn-nav" onclick="nextStage()">Перейти к практике</button>
+            </div>
+        </div>
+
+        <!-- ЭТАП 2: ПРАКТИКА -->
+        <div class="stage" id="stage-2">
+            <h2>Практика: Проверь свои знания</h2>
+            
+            <!-- ЗАДАНИЕ 1: ОДИНОЧНЫЙ ВЫБОР -->
+            <div class="task-container" id="task-1">
+                <div class="task-header">
+                    <div class="task-question">1. Какой устав определяет права, обязанности и взаимоотношения военнослужащих?</div>
+                    <div class="task-points">10 баллов</div>
+                </div>
+                
+                <div class="options-grid">
+                    <div class="option" data-correct="false">Дисциплинарный Устав</div>
+                    <div class="option" data-correct="true">Устав Внутренней Службы</div>
+                    <div class="option" data-correct="false">Устав Гарнизонной и Караульной Служб</div>
+                    <div class="option" data-correct="false">Строевой Устав</div>
+                </div>
+            </div>
+            
+            <!-- ЗАДАНИЕ 2: МНОЖЕСТВЕННЫЙ ВЫБОР -->
+            <div class="task-container" id="task-2">
+                <div class="task-header">
+                    <div class="task-question">2. Какие уставы регулируют вопросы дисциплины и порядка в армии? (выберите два варианта)</div>
+                    <div class="task-points">15 баллов</div>
+                </div>
+                
+                <div class="options-grid multiple-options">
+                    <div class="option" data-correct="true">Дисциплинарный Устав</div>
+                    <div class="option" data-correct="true">Устав Внутренней Службы</div>
+                    <div class="option" data-correct="false">Устав Гарнизонной и Караульной Служб</div>
+                    <div class="option" data-correct="false">Строевой Устав</div>
+                </div>
+            </div>
+            
+            <!-- ЗАДАНИЕ 3: СОПОСТАВЛЕНИЕ ДЛЯ МОБИЛЬНЫХ -->
+            <div class="task-container" id="task-3">
+                <div class="task-header">
+                    <div class="task-question">3. Установите соответствие между уставом и его описанием:</div>
+                    <div class="task-points">20 баллов</div>
+                </div>
+                
+                <div class="matching-container-mobile">
+                    <div class="matching-pair">
+                        <div class="matching-question">Устав Внутренней Службы</div>
+                        <select class="matching-select" data-task-id="3" data-pair="0">
+                            <option value="">-- Выберите соответствие --</option>
+                            <option value="0">"Домашний Кодекс" воинской части</option>
+                            <option value="1">"Кодекс Дисциплины и Поощрений"</option>
+                            <option value="2">"Кодекс Безопасности и Охраны"</option>
+                            <option value="3">"Кодекс Передвижения и Построения"</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-pair">
+                        <div class="matching-question">Дисциплинарный Устав</div>
+                        <select class="matching-select" data-task-id="3" data-pair="1">
+                            <option value="">-- Выберите соответствие --</option>
+                            <option value="0">"Домашний Кодекс" воинской части</option>
+                            <option value="1">"Кодекс Дисциплины и Поощрений"</option>
+                            <option value="2">"Кодекс Безопасности и Охраны"</option>
+                            <option value="3">"Кодекс Передвижения и Построения"</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-pair">
+                        <div class="matching-question">Устав Гарнизонной и Караульной Служб</div>
+                        <select class="matching-select" data-task-id="3" data-pair="2">
+                            <option value="">-- Выберите соответствие --</option>
+                            <option value="0">"Домашний Кодекс" воинской части</option>
+                            <option value="1">"Кодекс Дисциплины и Поощрений"</option>
+                            <option value="2">"Кодекс Безопасности и Охраны"</option>
+                            <option value="3">"Кодекс Передвижения и Построения"</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-pair">
+                        <div class="matching-question">Строевой Устав</div>
+                        <select class="matching-select" data-task-id="3" data-pair="3">
+                            <option value="">-- Выберите соответствие --</option>
+                            <option value="0">"Домашний Кодекс" воинской части</option>
+                            <option value="1">"Кодекс Дисциплины и Поощрений"</option>
+                            <option value="2">"Кодекс Безопасности и Охраны"</option>
+                            <option value="3">"Кодекс Передвижения и Построения"</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ЗАДАНИЕ 4: УПОРЯДОЧИВАНИЕ ДЛЯ МОБИЛЬНЫХ -->
+            <div class="task-container" id="task-4">
+                <div class="task-header">
+                    <div class="task-question">4. Расставьте этапы воинской службы в правильном порядке:</div>
+                    <div class="task-points">15 баллов</div>
+                </div>
+                
+                <div class="ordering-container-mobile">
+                    <div class="ordering-item-mobile" data-item="0">
+                        <div class="ordering-number">1</div>
+                        <div class="ordering-text">Прибытие в воинскую часть и размещение</div>
+                        <div class="ordering-buttons">
+                            <button class="ordering-btn up-btn" disabled>↑</button>
+                            <button class="ordering-btn down-btn">↓</button>
+                        </div>
+                    </div>
+                    <div class="ordering-item-mobile" data-item="1">
+                        <div class="ordering-number">2</div>
+                        <div class="ordering-text">Изучение общевоинских уставов</div>
+                        <div class="ordering-buttons">
+                            <button class="ordering-btn up-btn">↑</button>
+                            <button class="ordering-btn down-btn">↓</button>
+                        </div>
+                    </div>
+                    <div class="ordering-item-mobile" data-item="2">
+                        <div class="ordering-number">3</div>
+                        <div class="ordering-text">Принятие военной присяги</div>
+                        <div class="ordering-buttons">
+                            <button class="ordering-btn up-btn">↑</button>
+                            <button class="ordering-btn down-btn">↓</button>
+                        </div>
+                    </div>
+                    <div class="ordering-item-mobile" data-item="3">
+                        <div class="ordering-number">4</div>
+                        <div class="ordering-text">Несение боевой службы</div>
+                        <div class="ordering-buttons">
+                            <button class="ordering-btn up-btn">↑</button>
+                            <button class="ordering-btn down-btn" disabled>↓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ЗАДАНИЕ 5: ЗАПОЛНЕНИЕ ПРОПУСКОВ -->
+            <div class="task-container" id="task-5">
+                <div class="task-header">
+                    <div class="task-question">5. Заполните пропуски в тексте:</div>
+                    <div class="task-points">20 баллов</div>
+                </div>
+                
+                <div class="fillblank-container">
+                    <p>Общевоинские уставы — это свод основных 
+                    <input type="text" class="blank-input" data-correct="законов" placeholder="введите слово"> 
+                    и 
+                    <input type="text" class="blank-input" data-correct="правил" placeholder="введите слово"> 
+                    Вооруженных Сил РФ. Они регулируют 
+                    <input type="text" class="blank-input" data-correct="всю" placeholder="введите слово"> 
+                    жизнь военнослужащего и обеспечивают 
+                    <input type="text" class="blank-input" data-correct="дисциплину" placeholder="введите слово"> 
+                    и боевую готовность армии.</p>
+                </div>
+            </div>
+            
+            <!-- ЗАДАНИЕ 6: КЛАССИФИКАЦИЯ -->
+            <div class="task-container" id="task-6">
+                <div class="task-header">
+                    <div class="task-question">6. Распределите обязанности по соответствующим уставам:</div>
+                    <div class="task-points">20 баллов</div>
+                </div>
+                
+                <div class="classification-container">
+                    <div class="category" data-category="УВС">
+                        <h4>Устав Внутренней Службы</h4>
+                        <div class="category-items"></div>
+                    </div>
+                    <div class="category" data-category="ДУ">
+                        <h4>Дисциплинарный Устав</h4>
+                        <div class="category-items"></div>
+                    </div>
+                </div>
+                
+                <div class="classification-items">
+                    <div class="classification-item" data-correct="УВС">Определение распорядка дня</div>
+                    <div class="classification-item" data-correct="ДУ">Применение дисциплинарных взысканий</div>
+                    <div class="classification-item" data-correct="УВС">Размещение военнослужащих</div>
+                    <div class="classification-item" data-correct="ДУ">Объявление поощрений</div>
+                </div>
+            </div>
+            
+            <!-- ЗАДАНИЕ 7: ВИЗУАЛЬНЫЕ КАРТОЧКИ (QUIZLET-STYLE) -->
+            <div class="task-container" id="task-7">
+                <div class="task-header">
+                    <div class="task-question">7. Изучите карточки и проверьте знания:</div>
+                    <div class="task-points">10 баллов</div>
+                </div>
+                
+                <div class="flashcards-container-mobile">
+                    <div class="flashcard-mobile" data-card-id="0">
+                        <div class="flashcard-front">
+                            <p>Какой государственный орган утверждает общевоинские уставы?</p>
+                            <button class="flip-btn">Перевернуть</button>
+                        </div>
+                        <div class="flashcard-back" style="display: none;">
+                            <p>Общевоинские уставы утверждаются Президентом РФ как Верховным главнокомандующим.</p>
+                            <button class="flip-btn">Вернуться</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flashcard-mobile" data-card-id="1" style="display: none;">
+                        <div class="flashcard-front">
+                            <p>Какой устав определяет правила воинского приветствия?</p>
+                            <button class="flip-btn">Перевернуть</button>
+                        </div>
+                        <div class="flashcard-back" style="display: none;">
+                            <p>Строевой Устав определяет правила выполнения воинского приветствия.</p>
+                            <button class="flip-btn">Вернуться</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flashcard-navigation">
+                        <button class="prev-btn" disabled>← Предыдущая</button>
+                        <button class="next-btn">Следующая →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn-nav" onclick="previousStage()">Назад к теории</button>
+                <button class="btn-nav accent" id="checkTasksBtn" onclick="checkTasks()">Проверить задания</button>
+            </div>
+        </div>
+
+        <!-- ЭТАП 3: ПРОВЕРКА -->
+        <div class="stage" id="stage-3">
+            <h2>Проверка выполненных заданий</h2>
+            
+            <div id="tasksResults">
+                <!-- Результаты будут добавлены здесь динамически -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn-nav" onclick="previousStage()">Вернуться к практике</button>
+                <button class="btn-nav accent" onclick="showResults()">Посмотреть результат</button>
+            </div>
+        </div>
+
+        <!-- ЭТАП 4: РЕЗУЛЬТАТ -->
+        <div class="stage" id="stage-4">
+            <h2>Результаты урока</h2>
+            
+            <div class="card">
+                <h3>Ваши достижения</h3>
+                
+                <div class="result-item">
+                    <div>Выполнено заданий:</div>
+                    <div class="result-score" id="completedTasks">0/7</div>
+                </div>
+                
+                <div class="result-item">
+                    <div>Набрано баллов:</div>
+                    <div class="result-score" id="totalScore">0/110</div>
+                </div>
+                
+                <div class="result-item">
+                    <div>Потраченное время:</div>
+                    <div class="result-score" id="timeSpent">00:00</div>
+                </div>
+                
+                <div class="result-item">
+                    <div>Оценка:</div>
+                    <div class="result-score" id="finalGrade">-</div>
+                </div>
+            </div>
+            
+            <div class="card" id="performanceFeedback">
+                <h3>Рекомендации</h3>
+                <p>На основе ваших результатов мы подготовили рекомендации для дальнейшего изучения темы.</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn-nav" onclick="previousStage()">К проверке</button>
+                <button class="btn-nav accent" onclick="restartLesson()">Повторить урок</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЯ -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        'use strict';
+        
+        // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+        let currentStage = 1;
+        let maxCompletedStage = 1;
+        let timerValue = 600; // 10 минут в секундах
+        let timerInterval = null;
+        let taskResults = {};
+        let playerScore = 0;
+        let lessonInitialized = false;
+        let tasksCompleted = false;
+        let tasksChecked = false;
+        let startTime = null;
+        let isMobileDevice = window.innerWidth <= 768 || navigator.maxTouchPoints > 0;
+        let lessonStorageKey = 'militaryStatutesLessonProgress';
+        
+        // ОСНОВНЫЕ ФУНКЦИИ
+        
+        function initializeLesson() {
+            if (lessonInitialized) return;
+            
+            detectMobileFeatures();
+            loadProgress();
+            initializeMobileEventListeners();
+            initializeMobileOptimizedTasks();
+            showCurrentStage();
+            updateProgressBar();
+            setupTouchInteractions();
+            
+            // Запуск таймера
+            startTimer();
+            
+            lessonInitialized = true;
+        }
+        
+        function detectMobileFeatures() {
+            console.log('Mobile device detected:', isMobileDevice);
+            return isMobileDevice;
+        }
+        
+        function loadProgress() {
+            const savedData = localStorage.getItem(lessonStorageKey);
+            if (savedData) {
+                try {
+                    const progress = JSON.parse(savedData);
+                    currentStage = progress.currentStage || 1;
+                    maxCompletedStage = progress.maxCompletedStage || 1;
+                    taskResults = progress.taskResults || {};
+                    playerScore = progress.playerScore || 0;
+                    
+                    // Восстановление ответов
+                    restoreAnswers();
+                } catch (e) {
+                    console.error('Error loading progress:', e);
+                }
+            } else {
+                startTime = new Date();
+            }
+        }
+        
+        function saveProgress() {
+            const progress = {
+                currentStage: currentStage,
+                maxCompletedStage: maxCompletedStage,
+                taskResults: taskResults,
+                playerScore: playerScore,
+                startTime: startTime || new Date()
+            };
+            
+            try {
+                localStorage.setItem(lessonStorageKey, JSON.stringify(progress));
+            } catch (e) {
+                console.error('Error saving progress:', e);
+            }
+        }
+        
+        function showCurrentStage() {
+            document.querySelectorAll('.stage').forEach(stage => {
+                stage.classList.remove('active');
+            });
+            
+            document.getElementById(`stage-${currentStage}`).classList.add('active');
+        }
+        
+        function updateProgressBar() {
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                const stepNumber = index + 1;
+                
+                step.classList.remove('active', 'completed');
+                
+                if (stepNumber === currentStage) {
+                    step.classList.add('active');
+                } else if (stepNumber < currentStage) {
+                    step.classList.add('completed');
+                }
+            });
+        }
+        
+        function nextStage() {
+            if (currentStage < 4) {
+                currentStage++;
+                if (currentStage > maxCompletedStage) {
+                    maxCompletedStage = currentStage;
+                }
+                
+                showCurrentStage();
+                updateProgressBar();
+                saveProgress();
+                
+                // Особые действия при переходе на этап
+                if (currentStage === 3) {
+                    checkTasks();
+                } else if (currentStage === 4) {
+                    showResults();
+                }
+            }
+        }
+        
+        function previousStage() {
+            if (currentStage > 1) {
+                currentStage--;
+                showCurrentStage();
+                updateProgressBar();
+                saveProgress();
+            }
+        }
+        
+        function startTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                if (timerValue > 0) {
+                    timerValue--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    showNotification('Время урока истекло!');
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerValue / 60);
+            const seconds = timerValue % 60;
+            document.getElementById('lessonTimer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        function showNotification(message, duration = 3000) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, duration);
+        }
+        
+        // МОБИЛЬНАЯ ОПТИМИЗАЦИЯ
+        
+        function initializeMobileEventListeners() {
+            // Обработчики для выбора вариантов ответа
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    handleOptionSelection(this);
+                });
+            });
+            
+            // Обработчики для сопоставления (мобильная версия)
+            document.querySelectorAll('.matching-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    saveMatchingAnswer(this);
+                });
+            });
+            
+            // Обработчики для заполнения пропусков
+            document.querySelectorAll('.blank-input').forEach(input => {
+                input.addEventListener('input', function() {
+                    saveBlankAnswer(this);
+                });
+                
+                // Оптимизация для мобильных устройств
+                input.setAttribute('autocorrect', 'off');
+                input.setAttribute('autocapitalize', 'none');
+                input.setAttribute('spellcheck', 'false');
+            });
+            
+            // Обработчики для классификации
+            document.querySelectorAll('.classification-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    handleClassificationSelection(this);
+                });
+            });
+            
+            // Добавляем touch-фидбэк для кнопок
+            document.querySelectorAll('.btn-nav, .flip-btn, .ordering-btn').forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        this.style.transform = 'scale(0.95)';
+                    }
+                });
+                
+                btn.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        }
+        
+        function initializeMobileOptimizedTasks() {
+            // Инициализация упорядочивания для мобильных
+            initializeMobileOrdering();
+            
+            // Инициализация визуальных карточек
+            initializeFlashcards();
+        }
+        
+        function setupTouchInteractions() {
+            // Увеличиваем область клика для опций
+            document.querySelectorAll('.option').forEach(option => {
+                const expandedArea = document.createElement('div');
+                expandedArea.style.position = 'absolute';
+                expandedArea.style.top = '-10px';
+                expandedArea.style.left = '-10px';
+                expandedArea.style.right = '-10px';
+                expandedArea.style.bottom = '-10px';
+                option.style.position = 'relative';
+                option.appendChild(expandedArea);
+            });
+        }
+        
+        // ОБРАБОТКА ЗАДАНИЙ
+        
+        function handleOptionSelection(optionElement) {
+            const taskContainer = optionElement.closest('.task-container');
+            const taskId = taskContainer.id;
+            const isMultiple = taskContainer.querySelector('.multiple-options') !== null;
+            
+            if (isMultiple) {
+                // Множественный выбор
+                optionElement.classList.toggle('selected');
+                
+                // Сохраняем выбранные ответы
+                const selectedOptions = Array.from(taskContainer.querySelectorAll('.option.selected'))
+                    .map(opt => Array.from(opt.parentElement.children).indexOf(opt));
+                
+                taskResults[taskId] = selectedOptions;
+            } else {
+                // Одиночный выбор
+                taskContainer.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                optionElement.classList.add('selected');
+                
+                // Сохраняем выбранный ответ
+                const selectedIndex = Array.from(optionElement.parentElement.children).indexOf(optionElement);
+                taskResults[taskId] = [selectedIndex];
+            }
+            
+            saveProgress();
+        }
+        
+        function saveMatchingAnswer(selectElement) {
+            const taskId = selectElement.getAttribute('data-task-id');
+            const pairIndex = parseInt(selectElement.getAttribute('data-pair'));
+            const selectedValue = selectElement.value;
+            
+            if (!taskResults[taskId]) {
+                taskResults[taskId] = [];
+            }
+            
+            taskResults[taskId][pairIndex] = parseInt(selectedValue);
+            saveProgress();
+        }
+        
+        function initializeMobileOrdering() {
+            document.querySelectorAll('.ordering-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemElement = this.closest('.ordering-item-mobile');
+                    const container = itemElement.parentElement;
+                    const items = Array.from(container.children);
+                    const currentIndex = items.indexOf(itemElement);
+                    
+                    if (this.classList.contains('up-btn') && currentIndex > 0) {
+                        container.insertBefore(itemElement, items[currentIndex - 1]);
+                        updateOrderingNumbers(container);
+                        saveOrderingResult(container);
+                    } else if (this.classList.contains('down-btn') && currentIndex < items.length - 1) {
+                        container.insertBefore(items[currentIndex + 1], itemElement);
+                        updateOrderingNumbers(container);
+                        saveOrderingResult(container);
+                    }
+                });
+            });
+        }
+        
+        function updateOrderingNumbers(container) {
+            Array.from(container.children).forEach((item, index) => {
+                item.querySelector('.ordering-number').textContent = index + 1;
+                
+                // Обновляем состояние кнопок
+                const upBtn = item.querySelector('.up-btn');
+                const downBtn = item.querySelector('.down-btn');
+                
+                upBtn.disabled = index === 0;
+                downBtn.disabled = index === container.children.length - 1;
+            });
+        }
+        
+        function saveOrderingResult(container) {
+            const taskContainer = container.closest('.task-container');
+            const taskId = taskContainer.id;
+            
+            const order = Array.from(container.children).map(item => 
+                parseInt(item.getAttribute('data-item'))
+            );
+            
+            taskResults[taskId] = order;
+            saveProgress();
+        }
+        
+        function saveBlankAnswer(inputElement) {
+            const taskContainer = inputElement.closest('.task-container');
+            const taskId = taskContainer.id;
+            const inputs = Array.from(taskContainer.querySelectorAll('.blank-input'));
+            const inputIndex = inputs.indexOf(inputElement);
+            
+            if (!taskResults[taskId]) {
+                taskResults[taskId] = [];
+            }
+            
+            taskResults[taskId][inputIndex] = inputElement.value.trim().toLowerCase();
+            saveProgress();
+        }
+        
+        function handleClassificationSelection(itemElement) {
+            const itemsContainer = itemElement.closest('.classification-items');
+            const categories = document.querySelectorAll('.category');
+            
+            // Если элемент уже выбран, возвращаем его в исходный контейнер
+            if (itemElement.classList.contains('selected')) {
+                itemsContainer.appendChild(itemElement);
+                itemElement.classList.remove('selected');
+            } else {
+                // Показываем категории для выбора
+                categories.forEach(category => {
+                    category.style.border = '2px solid var(--primary)';
+                    category.addEventListener('click', function categoryClickHandler() {
+                        // Перемещаем элемент в выбранную категорию
+                        const categoryItems = this.querySelector('.category-items');
+                        categoryItems.appendChild(itemElement);
+                        itemElement.classList.add('selected');
+                        
+                        // Сохраняем результат
+                        saveClassificationResult();
+                        
+                        // Убираем выделение и обработчики
+                        categories.forEach(cat => {
+                            cat.style.border = '2px dashed #dee2e6';
+                            cat.removeEventListener('click', categoryClickHandler);
+                        });
+                    });
+                });
+            }
+        }
+        
+        function saveClassificationResult() {
+            const taskContainer = document.querySelector('#task-6');
+            const taskId = taskContainer.id;
+            const categories = taskContainer.querySelectorAll('.category');
+            
+            const result = {};
+            categories.forEach(category => {
+                const categoryName = category.getAttribute('data-category');
+                const items = Array.from(category.querySelectorAll('.classification-item'));
+                result[categoryName] = items.map(item => 
+                    Array.from(item.parentElement.parentElement.querySelectorAll('.classification-item')).indexOf(item)
+                );
+            });
+            
+            taskResults[taskId] = result;
+            saveProgress();
+        }
+        
+        function initializeFlashcards() {
+            document.querySelectorAll('.flip-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('.flashcard-mobile');
+                    const front = card.querySelector('.flashcard-front');
+                    const back = card.querySelector('.flashcard-back');
+                    
+                    if (front.style.display !== 'none') {
+                        front.style.display = 'none';
+                        back.style.display = 'flex';
+                    } else {
+                        front.style.display = 'flex';
+                        back.style.display = 'none';
+                    }
+                });
+            });
+
+            // Навигация по карточкам
+            const container = document.querySelector('.flashcards-container-mobile');
+            const cards = Array.from(container.querySelectorAll('.flashcard-mobile'));
+            let currentCardIndex = 0;
+
+            function showCard(index) {
+                cards.forEach((card, i) => {
+                    card.style.display = i === index ? 'flex' : 'none';
+                });
+                
+                // Обновляем состояние кнопок навигации
+                document.querySelector('.prev-btn').disabled = index === 0;
+                document.querySelector('.next-btn').disabled = index === cards.length - 1;
+            }
+
+            showCard(0);
+
+            document.querySelector('.prev-btn').addEventListener('click', () => {
+                if (currentCardIndex > 0) {
+                    currentCardIndex--;
+                    showCard(currentCardIndex);
+                }
+            });
+
+            document.querySelector('.next-btn').addEventListener('click', () => {
+                if (currentCardIndex < cards.length - 1) {
+                    currentCardIndex++;
+                    showCard(currentCardIndex);
+                }
+            });
+        }
+        
+        function restoreAnswers() {
+            // Восстановление ответов из taskResults
+            for (const taskId in taskResults) {
+                const taskContainer = document.getElementById(taskId);
+                if (!taskContainer) continue;
+                
+                const answers = taskResults[taskId];
+                
+                // Восстановление одиночного/множественного выбора
+                const options = taskContainer.querySelectorAll('.option');
+                if (options.length > 0) {
+                    const isMultiple = taskContainer.querySelector('.multiple-options') !== null;
+                    
+                    if (isMultiple && Array.isArray(answers)) {
+                        answers.forEach(index => {
+                            if (options[index]) {
+                                options[index].classList.add('selected');
+                            }
+                        });
+                    } else if (Array.isArray(answers) && answers.length > 0) {
+                        const index = answers[0];
+                        if (options[index]) {
+                            options[index].classList.add('selected');
+                        }
+                    }
+                }
+                
+                // Восстановление сопоставления
+                const selects = taskContainer.querySelectorAll('.matching-select');
+                if (selects.length > 0 && Array.isArray(answers)) {
+                    selects.forEach((select, i) => {
+                        if (answers[i] !== undefined) {
+                            select.value = answers[i];
+                        }
+                    });
+                }
+                
+                // Восстановление упорядочивания
+                const orderingContainer = taskContainer.querySelector('.ordering-container-mobile');
+                if (orderingContainer && Array.isArray(answers)) {
+                    const items = Array.from(orderingContainer.children);
+                    const newOrder = [];
+                    
+                    answers.forEach(itemIndex => {
+                        const item = items.find(el => parseInt(el.getAttribute('data-item')) === itemIndex);
+                        if (item) {
+                            newOrder.push(item);
+                        }
+                    });
+                    
+                    // Очищаем контейнер и добавляем элементы в новом порядке
+                    orderingContainer.innerHTML = '';
+                    newOrder.forEach(item => {
+                        orderingContainer.appendChild(item);
+                    });
+                    
+                    updateOrderingNumbers(orderingContainer);
+                }
+                
+                // Восстановление заполнения пропусков
+                const blankInputs = taskContainer.querySelectorAll('.blank-input');
+                if (blankInputs.length > 0 && Array.isArray(answers)) {
+                    blankInputs.forEach((input, i) => {
+                        if (answers[i] !== undefined) {
+                            input.value = answers[i];
+                        }
+                    });
+                }
+                
+                // Восстановление классификации
+                if (taskId === 'task-6' && typeof answers === 'object') {
+                    const categories = taskContainer.querySelectorAll('.category');
+                    const allItems = Array.from(taskContainer.querySelectorAll('.classification-item'));
+                    
+                    categories.forEach(category => {
+                        const categoryName = category.getAttribute('data-category');
+                        const categoryItemsContainer = category.querySelector('.category-items');
+                        categoryItemsContainer.innerHTML = '';
+                        
+                        if (answers[categoryName] && Array.isArray(answers[categoryName])) {
+                            answers[categoryName].forEach(itemIndex => {
+                                if (allItems[itemIndex]) {
+                                    categoryItemsContainer.appendChild(allItems[itemIndex]);
+                                    allItems[itemIndex].classList.add('selected');
+                                }
+                            });
+                        }
+                    });
+                }
+            }
+        }
+        
+        function checkTasks() {
+            tasksChecked = true;
+            playerScore = 0;
+            let totalCorrect = 0;
+            let totalTasks = 7;
+            
+            // Проверка задания 1 (одиночный выбор)
+            const task1Result = checkSingleChoiceTask('task-1', [1]);
+            if (task1Result.correct) {
+                playerScore += 10;
+                totalCorrect++;
+            }
+            
+            // Проверка задания 2 (множественный выбор)
+            const task2Result = checkMultipleChoiceTask('task-2', [0, 1]);
+            if (task2Result.correct) {
+                playerScore += 15;
+                totalCorrect++;
+            }
+            
+            // Проверка задания 3 (сопоставление)
+            const task3Result = checkMatchingTask('task-3', [0, 1, 2, 3]);
+            if (task3Result.correct) {
+                playerScore += 20;
+                totalCorrect++;
+            }
+            
+            // Проверка задания 4 (упорядочивание)
+            const task4Result = checkOrderingTask('task-4', [0, 1, 2, 3]);
+            if (task4Result.correct) {
+                playerScore += 15;
+                totalCorrect++;
+            }
+            
+            // Проверка задания 5 (заполнение пропусков)
+            const task5Result = checkFillBlankTask('task-5', ['законов', 'правил', 'всю', 'дисциплину']);
+            if (task5Result.correct) {
+                playerScore += 20;
+                totalCorrect++;
+            }
+            
+            // Проверка задания 6 (классификация)
+            const task6Result = checkClassificationTask('task-6', {
+                'УВС': [0, 2],
+                'ДУ': [1, 3]
+            });
+            if (task6Result.correct) {
+                playerScore += 20;
+                totalCorrect++;
+            }
+            
+            // Задание 7 (визуальные карточки) - всегда считается выполненным
+            playerScore += 10;
+            totalCorrect++;
+            
+            // Показываем результаты
+            displayTaskResults({
+                task1: task1Result,
+                task2: task2Result,
+                task3: task3Result,
+                task4: task4Result,
+                task5: task5Result,
+                task6: task6Result,
+                task7: { correct: true, score: 10 }
+            }, totalCorrect, totalTasks);
+            
+            tasksCompleted = true;
+            saveProgress();
+        }
+        
+        function checkSingleChoiceTask(taskId, correctAnswers) {
+            const taskContainer = document.getElementById(taskId);
+            const selectedOptions = taskResults[taskId] || [];
+            const isCorrect = selectedOptions.length === 1 && selectedOptions[0] === correctAnswers[0];
+            
+            // Визуальная обратная связь
+            if (tasksChecked) {
+                taskContainer.querySelectorAll('.option').forEach((option, index) => {
+                    if (correctAnswers.includes(index)) {
+                        option.classList.add('correct');
+                    } else if (selectedOptions.includes(index)) {
+                        option.classList.add('incorrect');
+                    }
+                });
+            }
+            
+            return {
+                correct: isCorrect,
+                score: isCorrect ? 10 : 0
+            };
+        }
+        
+        function checkMultipleChoiceTask(taskId, correctAnswers) {
+            const taskContainer = document.getElementById(taskId);
+            const selectedOptions = taskResults[taskId] || [];
+            
+            // Проверяем, что выбраны все правильные ответы и только они
+            const sortedSelected = [...selectedOptions].sort();
+            const sortedCorrect = [...correctAnswers].sort();
+            const isCorrect = sortedSelected.length === sortedCorrect.length && 
+                sortedSelected.every((val, index) => val === sortedCorrect[index]);
+            
+            // Визуальная обратная связь
+            if (tasksChecked) {
+                taskContainer.querySelectorAll('.option').forEach((option, index) => {
+                    if (correctAnswers.includes(index)) {
+                        option.classList.add('correct');
+                    } else if (selectedOptions.includes(index)) {
+                        option.classList.add('incorrect');
+                    }
+                });
+            }
+            
+            return {
+                correct: isCorrect,
+                score: isCorrect ? 15 : 0
+            };
+        }
+        
+        function checkMatchingTask(taskId, correctAnswers) {
+            const taskContainer = document.getElementById(taskId);
+            const userAnswers = taskResults[taskId] || [];
+            
+            let correctCount = 0;
+            for (let i = 0; i < correctAnswers.length; i++) {
+                if (userAnswers[i] === correctAnswers[i]) {
+                    correctCount++;
+                }
+            }
+            
+            const isCorrect = correctCount === correctAnswers.length;
+            const score = Math.round(20 * (correctCount / correctAnswers.length));
+            
+            // Визуальная обратная связь
+            if (tasksChecked) {
+                const selects = taskContainer.querySelectorAll('.matching-select');
+                selects.forEach((select, i) => {
+                    if (userAnswers[i] === correctAnswers[i]) {
+                        select.style.borderColor = 'var(--success)';
+                    } else {
+                        select.style.borderColor = 'var(--danger)';
+                    }
+                });
+            }
+            
+            return {
+                correct: isCorrect,
+                score: score,
+                correctCount: correctCount,
+                totalCount: correctAnswers.length
+            };
+        }
+        
+        function checkOrderingTask(taskId, correctOrder) {
+            const taskContainer = document.getElementById(taskId);
+            const userOrder = taskResults[taskId] || [];
+            
+            let correctCount = 0;
+            for (let i = 0; i < correctOrder.length; i++) {
+                if (userOrder[i] === correctOrder[i]) {
+                    correctCount++;
+                }
+            }
+            
+            const isCorrect = correctCount === correctOrder.length;
+            const score = Math.round(15 * (correctCount / correctOrder.length));
+            
+            return {
+                correct: isCorrect,
+                score: score,
+                correctCount: correctCount,
+                totalCount: correctOrder.length
+            };
+        }
+        
+        function checkFillBlankTask(taskId, correctAnswers) {
+            const taskContainer = document.getElementById(taskId);
+            const userAnswers = taskResults[taskId] || [];
+            
+            let correctCount = 0;
+            const inputs = taskContainer.querySelectorAll('.blank-input');
+            
+            inputs.forEach((input, i) => {
+                const userAnswer = userAnswers[i] || '';
+                const correctAnswer = correctAnswers[i];
+                const isCorrect = userAnswer === correctAnswer.toLowerCase();
+                
+                if (isCorrect) {
+                    correctCount++;
+                    if (tasksChecked) {
+                        input.classList.add('correct');
+                    }
+                } else if (tasksChecked) {
+                    input.classList.add('incorrect');
+                }
+            });
+            
+            const isCorrect = correctCount === correctAnswers.length;
+            const score = Math.round(20 * (correctCount / correctAnswers.length));
+            
+            return {
+                correct: isCorrect,
+                score: score,
+                correctCount: correctCount,
+                totalCount: correctAnswers.length
+            };
+        }
+        
+        function checkClassificationTask(taskId, correctClassification) {
+            const userClassification = taskResults[taskId] || {};
+            let correctCount = 0;
+            let totalItems = 0;
+            
+            // Подсчитываем общее количество элементов
+            for (const category in correctClassification) {
+                totalItems += correctClassification[category].length;
+            }
+            
+            // Проверяем правильность классификации
+            for (const category in correctClassification) {
+                const userItems = userClassification[category] || [];
+                const correctItems = correctClassification[category];
+                
+                for (const item of correctItems) {
+                    if (userItems.includes(item)) {
+                        correctCount++;
+                    }
+                }
+            }
+            
+            const isCorrect = correctCount === totalItems;
+            const score = Math.round(20 * (correctCount / totalItems));
+            
+            return {
+                correct: isCorrect,
+                score: score,
+                correctCount: correctCount,
+                totalCount: totalItems
+            };
+        }
+        
+        function displayTaskResults(results, totalCorrect, totalTasks) {
+            const resultsContainer = document.getElementById('tasksResults');
+            resultsContainer.innerHTML = '';
+            
+            let resultsHTML = `
+                <div class="card">
+                    <h3>Результаты проверки</h3>
+                    <p>Вы правильно выполнили <strong>${totalCorrect} из ${totalTasks}</strong> заданий.</p>
+                    <p>Набрано баллов: <strong>${playerScore} из 110</strong>.</p>
+                </div>
+            `;
+            
+            // Добавляем детали по каждому заданию
+            for (let i = 1; i <= 7; i++) {
+                const taskResult = results[`task${i}`];
+                const statusClass = taskResult.correct ? 'correct' : 'incorrect';
+                const statusText = taskResult.correct ? 'Правильно' : 'Неправильно';
+                
+                resultsHTML += `
+                    <div class="feedback ${statusClass}">
+                        <strong>Задание ${i}:</strong> ${statusText} (${taskResult.score} баллов)
+                    </div>
+                `;
+            }
+            
+            resultsContainer.innerHTML = resultsHTML;
+            
+            // Показываем этап проверки
+            currentStage = 3;
+            showCurrentStage();
+            updateProgressBar();
+        }
+        
+        function showResults() {
+            // Расчет времени
+            const endTime = new Date();
+            const timeDiff = startTime ? (endTime - startTime) / 1000 : 0;
+            const minutes = Math.floor(timeDiff / 60);
+            const seconds = Math.floor(timeDiff % 60);
+            const timeSpent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Расчет оценки
+            const percentage = (playerScore / 110) * 100;
+            let grade, gradeText;
+            
+            if (percentage >= 90) {
+                grade = 5;
+                gradeText = 'Отлично';
+            } else if (percentage >= 75) {
+                grade = 4;
+                gradeText = 'Хорошо';
+            } else if (percentage >= 60) {
+                grade = 3;
+                gradeText = 'Удовлетворительно';
+            } else {
+                grade = 2;
+                gradeText = 'Неудовлетворительно';
+            }
+            
+            // Обновление интерфейса результатов
+            document.getElementById('completedTasks').textContent = `${tasksCompleted ? 7 : 0}/7`;
+            document.getElementById('totalScore').textContent = `${playerScore}/110`;
+            document.getElementById('timeSpent').textContent = timeSpent;
+            document.getElementById('finalGrade').textContent = `${grade} (${gradeText})`;
+            
+            // Генерация рекомендаций
+            const feedbackContainer = document.getElementById('performanceFeedback');
+            let feedbackHTML = '<h3>Рекомендации</h3>';
+            
+            if (percentage >= 90) {
+                feedbackHTML += `
+                    <p>Отличный результат! Вы хорошо усвоили тему общевоинских уставов.</p>
+                    <p>Рекомендуем углубить знания, изучив дополнительные материалы о применении уставов в различных ситуациях военной службы.</p>
+                `;
+            } else if (percentage >= 75) {
+                feedbackHTML += `
+                    <p>Хороший результат! Вы усвоили основные положения общевоинских уставов.</p>
+                    <p>Рекомендуем повторить материал о назначении каждого устава и их практическом применении.</p>
+                `;
+            } else if (percentage >= 60) {
+                feedbackHTML += `
+                    <p>Удовлетворительный результат. Вы знакомы с основными понятиями темы.</p>
+                    <p>Рекомендуем внимательно измотреть материал урока еще раз, обратив особое внимание на различия между уставами.</p>
+                `;
+            } else {
+                feedbackHTML += `
+                    <p>Результат ниже ожидаемого. Вам необходимо повторить материал урока.</p>
+                    <p>Рекомендуем начать с изучения основных понятий и назначения каждого устава.</p>
+                `;
+            }
+            
+            feedbackContainer.innerHTML = feedbackHTML;
+            
+            // Показываем этап результатов
+            currentStage = 4;
+            showCurrentStage();
+            updateProgressBar();
+        }
+        
+        function restartLesson() {
+            // Сброс прогресса
+            currentStage = 1;
+            maxCompletedStage = 1;
+            timerValue = 600;
+            taskResults = {};
+            playerScore = 0;
+            tasksCompleted = false;
+            tasksChecked = false;
+            startTime = new Date();
+            
+            // Сброс визуального состояния
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            document.querySelectorAll('.matching-select').forEach(select => {
+                select.value = '';
+                select.style.borderColor = '';
+            });
+            
+            document.querySelectorAll('.blank-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+            });
+            
+            // Сброс упорядочивания
+            const orderingContainer = document.querySelector('.ordering-container-mobile');
+            if (orderingContainer) {
+                const items = Array.from(orderingContainer.children);
+                const originalOrder = items.sort((a, b) => 
+                    parseInt(a.getAttribute('data-item')) - parseInt(b.getAttribute('data-item'))
+                );
+                
+                orderingContainer.innerHTML = '';
+                originalOrder.forEach(item => {
+                    orderingContainer.appendChild(item);
+                });
+                
+                updateOrderingNumbers(orderingContainer);
+            }
+            
+            // Сброс классификации
+            const classificationItems = document.querySelectorAll('.classification-item');
+            const classificationContainer = document.querySelector('.classification-items');
+            
+            classificationItems.forEach(item => {
+                item.classList.remove('selected');
+                if (!classificationContainer.contains(item)) {
+                    classificationContainer.appendChild(item);
+                }
+            });
+            
+            // Сброс визуальных карточек
+            const flashcards = document.querySelectorAll('.flashcard-mobile');
+            flashcards.forEach((card, index) => {
+                const front = card.querySelector('.flashcard-front');
+                const back = card.querySelector('.flashcard-back');
+                
+                front.style.display = index === 0 ? 'flex' : 'none';
+                back.style.display = 'none';
+            });
+            
+            // Перезапуск таймера
+            startTimer();
+            
+            // Показ первого этапа
+            showCurrentStage();
+            updateProgressBar();
+            
+            // Очистка сохраненного прогресса
+            localStorage.removeItem(lessonStorageKey);
+        }
+        
+        // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeLesson();
+        });
+        
+        // ОБРАБОТКА ИЗМЕНЕНИЯ РАЗМЕРА ОКНА
+        window.addEventListener('resize', function() {
+            isMobileDevice = window.innerWidth <= 768 || navigator.maxTouchPoints > 0;
+        });
+    </script>
+</body>
+</html>
